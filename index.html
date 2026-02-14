@@ -2,163 +2,58 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Graph Maker - Dashboard</title>
+  <title>Graph Maker - Multi-Column Fit</title>
   <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
   <style>
-    body {
-      background: #f4f6f9;
-      color: #333;
-      font-family: "Segoe UI", Roboto, sans-serif;
-      margin: 0;
-      padding: 0;
-    }
-    header {
-      background: #1e3a8a;
-      color: white;
-      padding: 15px 30px;
-      font-size: 1.4rem;
-      font-weight: bold;
-      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-    }
-    .container {
-      max-width: 1200px;
-      margin: 30px auto;
-      padding: 20px;
-    }
-    h2 {
-      color: #1e3a8a;
-      margin-bottom: 10px;
-    }
-    .card {
-      background: white;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-      margin-bottom: 20px;
-    }
-    textarea, select, input[type=text], input[type=file] {
-      width: 100%;
-      padding: 10px;
-      margin: 6px 0 16px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      font-size: 14px;
-      background: #fff;
-      color: #333;
-    }
-    textarea:focus, input:focus, select:focus {
-      border-color: #1e3a8a;
-      outline: none;
-      box-shadow: 0 0 4px rgba(30,58,138,0.3);
-    }
-    .btn {
-      background: #1e3a8a;
-      border: none;
-      padding: 10px 18px;
-      margin: 8px 5px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 500;
-      color: white;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-    .btn:hover {
-      background: #1e40af;
-    }
-    .series-box {
-      border: 1px solid #e5e7eb;
-      background: #f9fafb;
-      padding: 15px;
-      border-radius: 8px;
-      margin-top: 15px;
-    }
-    .series-box label {
-      font-size: 13px;
-      font-weight: 600;
-      color: #374151;
-    }
-    #graph {
-      width: 100%;
-      height: 600px;
-      margin-top: 10px;
-    }
-    table {
-      border-collapse: collapse;
-      margin: 10px 0;
-      width: 100%;
-    }
-    table td, table th {
-      border: 1px solid #ddd;
-      padding: 6px;
-      text-align: center;
-    }
-    table input {
-      width: 100%;
-      border: none;
-      text-align: center;
-      padding: 5px;
-    }
+    body { background: #f4f6f9; color: #333; font-family: "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; }
+    header { background: #1e3a8a; color: white; padding: 15px 30px; font-size: 1.4rem; font-weight: bold; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+    .container { max-width: 1100px; margin: 30px auto; padding: 20px; }
+    h2 { color: #1e3a8a; margin-bottom: 10px; }
+    .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    .btn { background: #1e3a8a; border: none; padding: 10px 18px; margin: 8px 5px; border-radius: 6px; font-size: 14px; font-weight: 500; color: white; cursor: pointer; transition: background 0.2s ease; }
+    .btn:hover { background: #1e40af; }
+    .btn-fit { background: #10b981; }
+    .btn-fit:hover { background: #059669; }
+    #graph { width: 100%; height: 500px; margin-top: 10px; }
+    .table-container { overflow-x: auto; }
+    table { border-collapse: collapse; margin: 10px 0; width: 100%; min-width: 400px; }
+    table td, table th { border: 1px solid #ddd; padding: 6px; text-align: center; }
+    table input { width: 90%; border: none; text-align: center; padding: 5px; font-size: 14px; }
+    #results { margin-top: 15px; padding: 15px; background: #eff6ff; border-left: 5px solid #1e3a8a; border-radius: 4px; display: none; }
   </style>
 </head>
 <body>
-  <header>📊 Graph Maker Dashboard</header>
+  <header>📊 Multi-Column Grapher & Least Squares</header>
   <div class="container">
     <div class="card">
-      <h2>📋 Manual CSV Creator</h2>
-      <p>Enter data manually below. Add rows/columns as needed.</p>
-
-      <table id="csvTable">
-        <thead>
-          <tr>
-            <th>X</th>
-            <th>Y1</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><input type="text" value="1"></td>
-            <td><input type="text" value="10"></td>
-          </tr>
-          <tr>
-            <td><input type="text" value="2"></td>
-            <td><input type="text" value="20"></td>
-          </tr>
-        </tbody>
-      </table>
-
+      <h2>📋 Data Table</h2>
+      <div class="table-container">
+        <table id="csvTable">
+          <thead>
+            <tr>
+              <th>X Values</th>
+              <th>Y1 Values</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><input type="number" value="1"></td><td><input type="number" value="2.1"></td></tr>
+            <tr><td><input type="number" value="2"></td><td><input type="number" value="3.9"></td></tr>
+            <tr><td><input type="number" value="3"></td><td><input type="number" value="6.2"></td></tr>
+          </tbody>
+        </table>
+      </div>
       <button class="btn" onclick="addRow()">➕ Add Row</button>
       <button class="btn" onclick="addColumn()">➕ Add Column</button>
-      <button class="btn" onclick="downloadCSV()">💾 Export CSV</button>
-      <button class="btn" onclick="useForGraph()">📈 Use for Graph</button>
-    </div>
-    <div class="card">
-      <h2>Manual Input Data</h2>
-      <div id="seriesContainer">
-        <div class="series-box">
-          <label>Series Name:</label>
-          <input type="text" class="seriesName" value="Series 1">
-          <label>X Data:</label>
-          <textarea class="xdata" rows="2" placeholder="e.g. 1,2,3,4,5"></textarea>
-          <label>Y Data:</label>
-          <textarea class="ydata" rows="2" placeholder="e.g. 10,20,15,30,25"></textarea>
-          <label>Graph Type:</label>
-          <select class="graphType">
-            <option value="line">Line</option>
-            <option value="scatter">Scatter</option>
-            <option value="bar">Bar</option>
-          </select>
-        </div>
+      <button class="btn" onclick="useForGraph()">📈 Plot All Data</button>
+      <button class="btn btn-fit" onclick="performLeastSquares('linear')">📏 Fit Line (to Y1)</button>
+      <button class="btn btn-fit" onclick="performLeastSquares('poly')">↪️ Fit Curve (to Y1)</button>
+      
+      <div id="results">
+        <strong>Fit Analysis (Calculated for Y1):</strong>
+        <div id="fitStats"></div>
       </div>
-      <button class="btn" onclick="addSeries()">➕ Add Series</button>
-      <button class="btn" onclick="makeGraph()">📈 Generate Graph</button>
-      <button class="btn" onclick="downloadGraph()">💾 Download PNG</button>
     </div>
-    <div class="card">
-      <h2>Upload CSV</h2>
-      <p>Format: First column = X values, remaining columns = Y series</p>
-      <input type="file" id="csvUpload" accept=".csv" />
-    </div>
+
     <div class="card">
       <h2>Graph Output</h2>
       <div id="graph"></div>
@@ -166,147 +61,103 @@
   </div>
 
   <script>
-    function parseInput(input) {
-      return input.split(/[\s,]+/).map(Number).filter(n => !isNaN(n));
-    }
-
-    function makeGraph() {
-      const traces = [];
-      const seriesBoxes = document.querySelectorAll(".series-box");
-
-      seriesBoxes.forEach((box, i) => {
-        const name = box.querySelector(".seriesName").value || `Series ${i+1}`;
-        const x = parseInput(box.querySelector(".xdata").value);
-        const y = parseInput(box.querySelector(".ydata").value);
-        const type = box.querySelector(".graphType").value;
-
-        if (x.length && y.length) {
-          let trace = {};
-          if (type === "line") {
-            trace = { x, y, mode: "lines+markers", type: "scatter", name, line:{width:2} };
-          } else if (type === "scatter") {
-            trace = { x, y, mode: "markers", type: "scatter", name, marker:{size:7} };
-          } else if (type === "bar") {
-            trace = { x, y, type: "bar", name };
-          }
-          traces.push(trace);
-        }
-      });
-
-      Plotly.newPlot("graph", traces, {
-        paper_bgcolor: "#fff",
-        plot_bgcolor: "#fff",
-        font: { color: "#111" },
-        margin: { t: 40 }
-      });
-    }
-
-    function addSeries() {
-      const container = document.getElementById("seriesContainer");
-      const newBox = document.createElement("div");
-      newBox.className = "series-box";
-      newBox.innerHTML = `
-        <label>Series Name:</label>
-        <input type="text" class="seriesName" value="Series ${container.children.length + 1}">
-        <label>X Data:</label>
-        <textarea class="xdata" rows="2"></textarea>
-        <label>Y Data:</label>
-        <textarea class="ydata" rows="2"></textarea>
-        <label>Graph Type:</label>
-        <select class="graphType">
-          <option value="line">Line</option>
-          <option value="scatter">Scatter</option>
-          <option value="bar">Bar</option>
-        </select>
-      `;
-      container.appendChild(newBox);
-    }
     function addRow() {
-      const table = document.getElementById("csvTable").querySelector("tbody");
-      const cols = document.getElementById("csvTable").rows[0].cells.length;
-      let row = "<tr>";
-      for (let i = 0; i < cols; i++) row += "<td><input type='text'></td>";
-      row += "</tr>";
-      table.insertAdjacentHTML("beforeend", row);
+      const table = document.getElementById("csvTable");
+      const colCount = table.rows[0].cells.length;
+      const tbody = table.querySelector("tbody");
+      let newRow = "<tr>";
+      for (let i = 0; i < colCount; i++) {
+        newRow += "<td><input type='number'></td>";
+      }
+      newRow += "</tr>";
+      tbody.insertAdjacentHTML("beforeend", newRow);
     }
 
     function addColumn() {
-      const headerRow = document.getElementById("csvTable").rows[0];
+      const table = document.getElementById("csvTable");
+      const headerRow = table.rows[0];
       const colIndex = headerRow.cells.length;
-      headerRow.insertAdjacentHTML("beforeend", `<th>Y${colIndex}</th>`);
+      headerRow.insertAdjacentHTML("beforeend", `<th>Y${colIndex} Values</th>`);
 
-      const bodyRows = document.getElementById("csvTable").querySelectorAll("tbody tr");
+      const bodyRows = table.querySelectorAll("tbody tr");
       bodyRows.forEach(row => {
-        row.insertAdjacentHTML("beforeend", "<td><input type='text'></td>");
+        row.insertAdjacentHTML("beforeend", "<td><input type='number'></td>");
       });
     }
 
-    function downloadCSV() {
+    function getTableData() {
       const table = document.getElementById("csvTable");
-      let csv = [];
-      for (let i = 0; i < table.rows.length; i++) {
-        let row = [], cols = table.rows[i].cells;
-        for (let j = 0; j < cols.length; j++) {
-          let val = cols[j].querySelector("input") ? cols[j].querySelector("input").value : cols[j].innerText;
-          row.push(val);
-        }
-        csv.push(row.join(","));
+      const rows = Array.from(table.querySelectorAll("tbody tr"));
+      const colCount = table.rows[0].cells.length;
+      
+      const x = rows.map(r => parseFloat(r.cells[0].querySelector("input").value)).filter(v => !isNaN(v));
+      const ySeries = [];
+      
+      for (let j = 1; j < colCount; j++) {
+        const y = rows.map(r => parseFloat(r.cells[j].querySelector("input").value)).filter(v => !isNaN(v));
+        ySeries.push(y);
       }
-      const blob = new Blob([csv.join("\n")], { type: "text/csv" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url; a.download = "data.csv"; a.click();
-      URL.revokeObjectURL(url);
+      return { x, ySeries };
     }
 
     function useForGraph() {
-      const table = document.getElementById("csvTable");
-      const headers = Array.from(table.rows[0].cells).map(cell => cell.innerText);
-      const rows = Array.from(table.querySelectorAll("tbody tr"));
-      
-      const x = rows.map(r => parseFloat(r.cells[0].querySelector("input").value));
-      const traces = [];
+      const data = getTableData();
+      const traces = data.ySeries.map((y, i) => ({
+        x: data.x,
+        y: y,
+        mode: 'markers+lines',
+        type: 'scatter',
+        name: `Y${i+1}`
+      }));
+      Plotly.newPlot("graph", traces, { margin: { t: 40 } });
+      document.getElementById('results').style.display = 'none';
+    }
 
-      for (let col = 1; col < headers.length; col++) {
-        const y = rows.map(r => parseFloat(r.cells[col].querySelector("input").value));
-        traces.push({ x, y, mode:"lines+markers", type:"scatter", name: headers[col] });
+    function performLeastSquares(type) {
+      const data = getTableData();
+      const x = data.x;
+      const y = data.ySeries[0]; // Always fits to the first Y column
+
+      if (x.length < 2 || !y || y.length < 2) return alert("Need at least 2 points in X and Y1");
+
+      const n = x.length;
+      let fitX = [], fitY = [], label = "";
+      const minX = Math.min(...x);
+      const maxX = Math.max(...x);
+      for (let i = minX; i <= maxX; i += (maxX - minX) / 100) fitX.push(i);
+
+      if (type === 'linear') {
+        let sumX = 0, sumY = 0, sumXY = 0, sumX2 = 0;
+        for (let i = 0; i < n; i++) {
+          sumX += x[i]; sumY += y[i];
+          sumXY += x[i] * y[i]; sumX2 += x[i] * x[i];
+        }
+        const slope = (n * sumXY - sumX * sumY) / (n * sumX2 - sumX * sumX);
+        const intercept = (sumY - slope * sumX) / n;
+        fitY = fitX.map(xi => slope * xi + intercept);
+        label = `Equation: y = ${slope.toFixed(3)}x + ${intercept.toFixed(3)}<br><strong>Slope (m): ${slope.toFixed(4)}</strong>`;
+      } 
+      else {
+        let s0 = n, s1 = 0, s2 = 0, s3 = 0, s4 = 0, sy = 0, sxy = 0, sx2y = 0;
+        for(let i=0; i<n; i++) {
+          let x2 = x[i]*x[i];
+          s1 += x[i]; s2 += x2; s3 += x2*x[i]; s4 += x2*x2;
+          sy += y[i]; sxy += x[i]*y[i]; sx2y += x2*y[i];
+        }
+        const det = s0*(s2*s4 - s3*s3) - s1*(s1*s4 - s2*s3) + s2*(s1*s3 - s2*s2);
+        const a = (sy*(s2*s4 - s3*s3) - s1*(sxy*s4 - sx2y*s3) + s2*(sxy*s3 - sx2y*s2)) / det;
+        const b = (s0*(sxy*s4 - sx2y*s3) - sy*(s1*s4 - s2*s3) + s2*(s1*sx2y - sxy*s2)) / det;
+        const c = (s0*(s2*sx2y - sxy*s3) - s1*(s1*sx2y - sxy*s2) + sy*(s1*s3 - s2*s2)) / det;
+        fitY = fitX.map(xi => a*xi*xi + b*xi + c);
+        label = `Equation: y = ${a.toFixed(3)}x² + ${b.toFixed(3)}x + ${c.toFixed(3)}`;
       }
 
-      Plotly.newPlot("graph", traces, {
-        paper_bgcolor:"#fff", plot_bgcolor:"#fff",
-        font:{color:"#111"}, margin:{t:40}
-      });
-    }
-    document.getElementById("csvUpload").addEventListener("change", function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(event) {
-        const text = event.target.result.trim();
-        const rows = text.split("\n").map(r => r.split(",").map(v => v.trim()));
-        
-        const headers = rows[0]; 
-        const dataCols = headers.length;
+      const rawTrace = { x, y, mode: 'markers', name: 'Y1 Data', marker: { color: '#1e3a8a' } };
+      const fitTrace = { x: fitX, y: fitY, mode: 'lines', name: 'Fit Line', line: { color: '#ef4444', width: 3 } };
 
-        const traces = [];
-        for (let col = 1; col < dataCols; col++) {
-          const x = rows.slice(1).map(r => parseFloat(r[0])).filter(n => !isNaN(n));
-          const y = rows.slice(1).map(r => parseFloat(r[col])).filter(n => !isNaN(n));
-          traces.push({ x, y, mode: "lines+markers", type: "scatter", name: headers[col] || `Series ${col}` });
-        }
-
-        Plotly.newPlot("graph", traces, {
-          paper_bgcolor: "#fff",
-          plot_bgcolor: "#fff",
-          font: { color: "#111" },
-          margin: { t: 40 }
-        });
-      };
-      reader.readAsText(file);
-    });
-
-    function downloadGraph() {
-      Plotly.downloadImage("graph", {format: "png", filename: "graph"});
+      Plotly.newPlot("graph", [rawTrace, fitTrace], { margin: { t: 40 } });
+      document.getElementById('results').style.display = 'block';
+      document.getElementById('fitStats').innerHTML = label;
     }
   </script>
 </body>
